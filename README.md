@@ -4,6 +4,7 @@ End-to-end WebSec/AppSec learning notes and hands-on projects—organized by com
 
 ## Repo Structure
 
+```
 websec-appsec-notes/
 ├── phase-1-web-foundations/                 
 │   ├── batch-a-identity-and-access/         # Pattern: Who are you & what can you touch?
@@ -39,3 +40,4 @@ websec-appsec-notes/
 └── phase-4-specialization/
     ├── track-exploration/                   
     └── capstone-project/                    # Track-aligned project (e.g., API Security Scanner)
+```
