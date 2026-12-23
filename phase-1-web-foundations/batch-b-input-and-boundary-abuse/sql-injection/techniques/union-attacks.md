@@ -129,5 +129,3 @@ For MySQL and Microsoft:
 ```sql
 Toys+%26+Games'+UNION+SELECT+@@version,+NULL#
 ```
-
-![UNION attack database version output](../assets/pasted-image-20260817104747.png)
