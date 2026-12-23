@@ -1,0 +1,21 @@
+# Placeholder & temporary files
+.gitkeep
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & Obsidian
+.obsidian/
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
