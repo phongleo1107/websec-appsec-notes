@@ -13,7 +13,22 @@ websec-appsec-notes/
 │   │   ├── access-control-idor/
 │   │   └── csrf/
 │   ├── batch-b-input-and-boundary-abuse/    # Pattern: Untrusted input crossing a boundary
-│   │   ├── sql-injection/                   
+│   │   ├── sql-injection/
+│   │   │   ├── README.md
+│   │   │   ├── sql-injection-quiz.html
+│   │   │   ├── assets/
+│   │   │   ├── defense/
+│   │   │   │   └── how-to-prevent-sql-injection.md
+│   │   │   ├── fundamentals/
+│   │   │   │   └── structured-query-language.md
+│   │   │   ├── reference/
+│   │   │   │   └── cheatsheet-sqli.md
+│   │   │   └── techniques/
+│   │   │       ├── blind-sql-injection.md
+│   │   │       ├── listing-database-contents.md
+│   │   │       ├── retrieving-hidden-data.md
+│   │   │       ├── subverting-application-logic.md
+│   │   │       └── union-attacks.md
 │   │   ├── path-traversal-file-upload/
 │   │   ├── ssrf/
 │   │   └── xss/
