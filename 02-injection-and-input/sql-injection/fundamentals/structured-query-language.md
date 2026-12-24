@@ -1,19 +1,15 @@
 # SQL - Structured Query Language
 
-## What is it?
+## WHAT IS IT?
 
 Structured Query Language (SQL) is the standard **language used to interact with relational databases**.
 
 - Allows users to store, retrieve, update and manage data efficiently through simple commands.
 - Known for its user-friendly syntax and powerful capabilities, SQL is widely used across industries.
 
-![SQL overview diagram](../assets/pasted-image-20260807141212.png)
-
 ## WORKING OF SQL
 
 We interact with databases using **SQL queries**. DBMS tools like MySQL and SQL Server have their own SQL engine and an interface where users can write and execute SQL queries.
-
-![How SQL works](../assets/pasted-image-20260807141543.png)
 
 - **Input:** The user sends a *SQL query* (like *SELECT* or *INSERT*).
 - **Parsing:** The system *checks* if the query is written correctly.

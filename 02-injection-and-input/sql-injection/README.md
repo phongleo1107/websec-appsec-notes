@@ -24,7 +24,7 @@
 
 **Defense:** [How to Prevent SQL Injection?](defense/how-to-prevent-sql-injection.md)
 
-**Reference:** [Cheatsheet SQLi](reference/cheatsheet-sqli.md) · [Interactive Revision Quiz](sql-injection-quiz.html)
+**Reference:** [Cheatsheet SQLi](reference/cheatsheet-sqli.md)
 
 ---
 
@@ -134,8 +134,6 @@ Using XML code to fetch users from database:
 ```
 Using *Hackvertor* to encode the XML code to bypass the WAF (Web Application Firewall)
 
-![Hackvertor XML encoding bypass](assets/pasted-image-20260810111108.png)
-
 ---
 ## HOW TO PREVENT SQL INJECTION?
 
@@ -174,10 +172,6 @@ For example, you can query `information_schema.tables` to list the tables in the
 SELECT * FROM information_schema.tables
 ```
 
-This returns output like the following:
-
-![information_schema.tables output](assets/pasted-image-20260810163925.png)
-
 This output indicates that there are three tables, called `Products`, `Users`, and `Feedback`.
 
 You can then query `information_schema.columns` to list the columns in individual tables:
@@ -185,9 +179,6 @@ You can then query `information_schema.columns` to list the columns in individua
 ```sql
 SELECT * FROM information_schema.columns WHERE table_name = 'Users'
 ```
-This returns output like the following:
-
-![information_schema.columns output](assets/pasted-image-20260810164022.png)
 
 This output shows the columns in the specified table and the data type of each column.
 
@@ -205,3 +196,8 @@ Non-Oracle:
 ## BLIND SQL INJECTION
 
 [Blind SQL Injection](techniques/blind-sql-injection.md)
+
+---
+## References
+
+- [PortSwigger Web Security Academy — SQL Injection](https://portswigger.net/web-security/sql-injection)
