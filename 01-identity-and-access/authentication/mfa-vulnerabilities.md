@@ -13,6 +13,19 @@ Common implementation pitfalls:
 
 ## Root Cause & Trust Boundary
 
+```mermaid
+flowchart LR
+    subgraph Flawed["Flawed: Client-Controlled Binding"]
+        A1["Step 1: Password"] --> A2["Cookie: account=victim"]
+        A2 --> A3["Step 2: Verify victim 2FA"]
+    end
+
+    subgraph Secure["Secure: Server-Side Session Binding"]
+        B1["Step 1: Password"] --> B2["Session: pendingMfa.userId"]
+        B2 --> B3["Step 2: Verify bound user + Regenerate ID"]
+    end
+```
+
 - **Missing server-side state gate:** Granting a usable authenticated session after step 1 (password) lets callers navigate directly to protected routes and skip step 2.
 - **Client-controlled identity binding:** Reading a cookie or request parameter (e.g., `account=victim`) to decide whose 2FA code to verify decouples step 2 from step 1.
 - **Weak OTP throttling:** Allowing unlimited guesses—or resetting the attempt counter by logging the user out—lets attackers brute-force short numeric codes (4–6 digits).

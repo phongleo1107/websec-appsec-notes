@@ -6,6 +6,23 @@ HTTPS wraps HTTP inside TLS (Transport Layer Security) to provide confidentialit
 
 ## Handshake Overview
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant CA as Trusted CA
+
+    C->>S: GET / (port 80)
+    S-->>C: 301 Redirect to https:// (port 443)
+    C->>S: ClientHello (TLS versions, cipher suites, nonce)
+    S-->>C: ServerHello + Certificate + Key Exchange
+    C->>CA: Verify certificate chain and signature
+    C->>S: Client Key Exchange + Finished
+    S-->>C: Finished (encrypted channel ready)
+    C->>S: Encrypted HTTP Request
+    S-->>C: Encrypted HTTP Response
+```
+
 1. Client connects to port `80` (if plaintext) and is redirected to port `443` (or connects directly to `443`).
 2. Client sends **ClientHello** (supported TLS versions, cipher suites, random nonce).
 3. Server replies with **ServerHello**, key-exchange parameters, and its TLS certificate.

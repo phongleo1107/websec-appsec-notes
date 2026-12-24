@@ -4,6 +4,19 @@ REST-style APIs map HTTP methods to database CRUD operations on a resource path 
 
 ## Method-to-Operation Mapping
 
+```mermaid
+flowchart LR
+    C["Client"] --> MW["Authn / Authz + Validation"]
+    MW --> POST["POST -> Create"]
+    MW --> GET["GET -> Read"]
+    MW --> PUT["PUT/PATCH -> Update"]
+    MW --> DEL["DELETE -> Delete"]
+    POST --> DB["Database"]
+    GET --> DB
+    PUT --> DB
+    DEL --> DB
+```
+
 | Operation | HTTP Method | Typical Route | Example |
 | --- | --- | --- | --- |
 | **Create** | `POST` | `/api/items` | Create a new item from a JSON body |

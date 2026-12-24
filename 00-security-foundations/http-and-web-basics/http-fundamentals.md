@@ -25,6 +25,18 @@ Mandatory URL fields: **Scheme** and **Host**.
 
 ## Basic HTTP Flow
 
+```mermaid
+sequenceDiagram
+    participant B as Browser / Client
+    participant D as DNS Server
+    participant S as Web Server
+
+    B->>D: Resolve example.com
+    D-->>B: Server IP address
+    B->>S: GET / HTTP/1.1 (port 80/443)
+    S-->>B: 200 OK + Headers + Body
+```
+
 1. Client resolves the server IP via DNS.
 2. Client sends an HTTP request (e.g., `GET /`) to port `80` (or `443` over TLS).
 3. Server responds with a status line (e.g., `200 OK`), response headers, and body (e.g., HTML or JSON).

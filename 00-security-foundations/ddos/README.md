@@ -6,6 +6,17 @@
 
 ## How It Works: The Botnet
 
+```mermaid
+flowchart LR
+    A["Attacker"] --> C2["C2 Server"]
+    C2 --> B1["Bot 1 (IoT / PC)"]
+    C2 --> B2["Bot 2 (IoT / PC)"]
+    C2 --> B3["Bot N (Hijacked Device)"]
+    B1 --> T["Target Server / Service"]
+    B2 --> T
+    B3 --> T
+```
+
 Unlike a single-source DoS attack, DDoS uses an army of hijacked devices spread across the globe:
 
 - **Botnet** — the network of hijacked devices (computers, phones, IoT devices, smart TVs)

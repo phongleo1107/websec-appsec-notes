@@ -21,6 +21,20 @@ Security takeaway: never transmit passwords, session tokens, or sensitive PII in
 
 ## Session Cookies
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant DB as Session Store
+
+    C->>S: POST /login (credentials)
+    S->>DB: Create random session ID (post-auth)
+    S-->>C: 200 OK + Set-Cookie (Secure, HttpOnly, SameSite)
+    C->>S: GET /profile + Cookie header
+    S->>DB: Validate session ID
+    S-->>C: 200 OK (protected resource)
+```
+
 After login via `POST`, the server typically returns a session identifier via `Set-Cookie`:
 
 ```http

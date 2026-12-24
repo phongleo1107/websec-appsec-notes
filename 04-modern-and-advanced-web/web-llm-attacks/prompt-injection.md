@@ -16,6 +16,15 @@ Techniques like **RAG** and **fine-tuning** improve accuracy but **do not** elim
 
 ## Root Cause & Trust Boundary
 
+```mermaid
+flowchart LR
+    SYS["System Prompt (Trusted)"] --> LLM["LLM Context Window (Mixed Stream)"]
+    USR["User Input / RAG Docs (Untrusted)"] --> LLM
+    LLM --> VAL["Deterministic Schema Validation"]
+    VAL --> GATE["Authz + Human Approval Gate"]
+    GATE --> TOOLS["Downstream Tools / APIs"]
+```
+
 LLMs mix **instructions** (system prompt) and **data** (user input, retrieved documents, tool outputs) in the same token stream. Because generation is stochastic, there is no native separation between code/control and untrusted data at the model layer.
 
 **Engineering invariant:** Treat the LLM itself and all external/user inputs as **untrusted**. Enforce permissions, validation, and side effects in deterministic application code outside the model.

@@ -9,6 +9,14 @@ Structured Query Language (SQL) is the standard **language used to interact with
 
 ## WORKING OF SQL
 
+```mermaid
+flowchart LR
+    I["Input (SQL Query)"] --> P["Parsing"]
+    P --> O["Optimization"]
+    O --> E["Execution"]
+    E --> OUT["Output (Result)"]
+```
+
 We interact with databases using **SQL queries**. DBMS tools like MySQL and SQL Server have their own SQL engine and an interface where users can write and execute SQL queries.
 
 - **Input:** The user sends a *SQL query* (like *SELECT* or *INSERT*).
