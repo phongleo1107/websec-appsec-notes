@@ -5,7 +5,7 @@
 ## Quick Links
 
 **Jump to a section on this page:**
-- [What is it?](#what-is-it)
+- [WHAT IS IT?](#what-is-it)
 - [HOW TO DETECT IT?](#how-to-detect-it)
 - [SQL INJECTIONS IN DIFFERENT PARTS OF THE QUERY](#sql-injections-in-different-parts-of-the-query)
 - [EXAMPLES OF SQLi](#examples-of-sqli)
@@ -28,7 +28,7 @@
 
 ---
 
-## What is it?
+## WHAT IS IT?
 
 - Web Security Vulnerability
 - Allow malicious actors to intercept **queries** that an application makes to its database 
