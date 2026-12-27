@@ -4,13 +4,12 @@ Web and application security notes—covering security foundations, threat frame
 
 ```
 websec-appsec-notes/
-  README.md              # root, never modified by agents
-  checklist.md           # current week only
-  attachments/           # images used in notes
+  README.md
+  checklist.md
+  attachments/
   labs/
     portswigger/
-    hackthebox/
-  projects/              # side projects that show understanding
+  projects/
   templates/
     note.md
     readme-note.md
