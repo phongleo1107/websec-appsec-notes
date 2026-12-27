@@ -12,18 +12,9 @@ Core networking, protocol, threat framework, and security fundamentals.
 **Notes:**
 
 - [DDoS - Distributed Denial of Service](ddos/README.md)
-  - [DDoS - Distributed Denial of Service](ddos/ddos.md)
 - [HTTP & Web Basics](http-and-web-basics/README.md)
-  - [HTTP Fundamentals](http-and-web-basics/http-fundamentals.md)
-  - [HTTP Requests and Responses](http-and-web-basics/http-requests-responses.md)
-  - [HTTPS & TLS](http-and-web-basics/https-tls.md)
-  - [HTTP Methods and Status Codes](http-and-web-basics/methods-and-status-codes.md)
-  - [HTTP Headers](http-and-web-basics/http-headers.md)
 - [MITRE ATT&CK & Shield](mitre-attack/README.md)
-  - [MITRE ATT&CK & Shield](mitre-attack/mitre-attack.md)
 - [Security Concepts](security-concepts/README.md)
-  - [Security Concepts](security-concepts/security-concepts.md)
-  - [Risk Management, Frameworks & Operations](security-concepts/risk-and-controls.md)
 
 ---
 

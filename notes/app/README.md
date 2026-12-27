@@ -12,7 +12,6 @@ Secure software design principles and application security practices across the 
 **Notes:**
 
 - [Secure Design Principles](secure-design-principles/README.md)
-  - [Secure Design Principles](secure-design-principles/secure-design-principles.md)
 
 ---
 

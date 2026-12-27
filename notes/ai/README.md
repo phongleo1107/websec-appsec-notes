@@ -12,7 +12,6 @@ Security risks, attack vectors, and mitigations for LLM and AI-enabled applicati
 **Notes:**
 
 - [Web LLM Attacks](web-llm-attacks/README.md)
-  - [Prompt Injection (LLM01:2025)](web-llm-attacks/prompt-injection.md)
 
 ---
 

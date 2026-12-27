@@ -12,7 +12,6 @@ Backend architecture, API design, database interaction, and server-side security
 **Notes:**
 
 - [API and Database Flow Basics](api-db-flow-basics/README.md)
-  - [CRUD API Semantics](api-db-flow-basics/crud-api.md)
 
 ---
 

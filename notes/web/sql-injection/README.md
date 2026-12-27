@@ -7,7 +7,6 @@ SQL fundamentals, SQL injection detection, exploitation techniques, database che
 **Jump to a section on this page:**
 
 - [1. Scope](#1-scope)
-- [2. Labs & Projects](#2-labs--projects)
 
 **Notes:**
 
@@ -29,10 +28,3 @@ SQL fundamentals, SQL injection detection, exploitation techniques, database che
 - SQL injection detection, query contexts, and second-order injection.
 - Exploitation techniques including UNION attacks, database enumeration, and blind SQLi.
 - Parameterized queries and input handling defenses.
-
----
-
-## 2. Labs & Projects
-
-- [labs](../../../labs/)
-- [projects](../../../projects/)
