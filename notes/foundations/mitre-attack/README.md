@@ -9,6 +9,10 @@ Attacker and defender lifecycle frameworks, reconnaissance concepts, and packet 
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [MITRE ATT&CK & Shield](mitre-attack.md)
+
 ---
 
 ## 1. Scope

@@ -4,23 +4,23 @@
 
 **Jump to a section on this page:**
 
-- [1. WHAT IS IT?](#1-what-is-it)
-- [2. WORKING OF SQL](#2-working-of-sql)
+- [1. What Is It?](#1-what-is-it)
+- [2. Working of SQL](#2-working-of-sql)
 - [3. Components of a SQL System](#3-components-of-a-sql-system)
-- [4. STATEMENTS](#4-statements)
+- [4. Statements](#4-statements)
 
 **Related:** [SQL Injection](../README.md)
 
 ---
 
-## 1. WHAT IS IT?
+## 1. What Is It?
 
 Structured Query Language (SQL) is the standard **language used to interact with relational databases**.
 
 - Allows users to store, retrieve, update and manage data efficiently through simple commands.
 - Known for its user-friendly syntax and powerful capabilities, SQL is widely used across industries.
 
-## 2. WORKING OF SQL
+## 2. Working of SQL
 
 ```mermaid
 flowchart LR
@@ -51,7 +51,7 @@ Here are some key components of SQL system:
 - **Security & Permissions:** Control who can view, change or manage database data.
 - **Joins:** Combine data from different tables based on relationships.
 
-## 4. STATEMENTS
+## 4. Statements
 
 **Pieces of code** that *reads/mutates* the database.
 

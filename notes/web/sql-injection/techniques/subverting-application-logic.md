@@ -1,4 +1,4 @@
-# SQL INJECTION - SUBVERTING APPLICATION LOGIC
+# SQL Injection - Subverting Application Logic
 
 ## Quick Links
 

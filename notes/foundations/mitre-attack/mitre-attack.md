@@ -4,9 +4,9 @@
 
 **Jump to a section on this page:**
 
-- [1. WHAT IS IT?](#1-what-is-it)
+- [1. What Is It?](#1-what-is-it)
 - [2. Key Terms](#2-key-terms)
-- [3. The 14 ATT&CK Tactics (in order)](#3-the-14-attck-tactics-in-order)
+- [3. The 14 ATT&CK Tactics (In Order)](#3-the-14-attck-tactics-in-order)
 - [4. MITRE Shield (Defense)](#4-mitre-shield-defense)
 - [5. PRE-ATT&CK (Recon + Weaponize)](#5-pre-attck-recon--weaponize)
 - [6. Network Scanning (Reconnaissance in Practice)](#6-network-scanning-reconnaissance-in-practice)
@@ -17,7 +17,7 @@
 
 ---
 
-## 1. WHAT IS IT?
+## 1. What Is It?
 
 **ATT&CK** = attacker's playbook - goals, methods, and real-world implementations across the attack lifecycle.
 
@@ -32,7 +32,7 @@
 | **Sub-technique** | Specific variant of a technique | Password Guessing, Password Cracking |
 | **Procedure** | Real-world implementation observed in the wild | Specific malware/tool |
 
-## 3. The 14 ATT&CK Tactics (in order)
+## 3. The 14 ATT&CK Tactics (In Order)
 
 | Tactic | Description |
 |---|---|

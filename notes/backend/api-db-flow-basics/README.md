@@ -9,6 +9,10 @@ REST and CRUD API semantics mapping HTTP methods to database operations and secu
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [CRUD API Semantics](crud-api.md)
+
 ---
 
 ## 1. Scope

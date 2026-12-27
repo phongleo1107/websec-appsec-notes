@@ -9,6 +9,14 @@ Foundational HTTP/HTTPS protocol concepts for web application security and engin
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [HTTP Fundamentals](http-fundamentals.md)
+- [HTTP Requests and Responses](http-requests-responses.md)
+- [HTTPS & TLS](https-tls.md)
+- [HTTP Methods and Status Codes](methods-and-status-codes.md)
+- [HTTP Headers](http-headers.md)
+
 ---
 
 ## 1. Scope

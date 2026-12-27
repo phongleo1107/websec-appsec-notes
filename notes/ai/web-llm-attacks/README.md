@@ -9,6 +9,10 @@ Direct and indirect prompt injection, trust boundaries in LLM apps, and layered 
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [Prompt Injection (LLM01:2025)](prompt-injection.md)
+
 ---
 
 ## 1. Scope

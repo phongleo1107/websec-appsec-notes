@@ -9,6 +9,10 @@ Core architectural principles and SDLC practices for building secure software.
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [Secure Design Principles](secure-design-principles.md)
+
 ---
 
 ## 1. Scope

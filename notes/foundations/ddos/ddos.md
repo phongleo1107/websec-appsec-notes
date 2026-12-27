@@ -4,7 +4,7 @@
 
 **Jump to a section on this page:**
 
-- [1. WHAT IS IT?](#1-what-is-it)
+- [1. What Is It?](#1-what-is-it)
 - [2. How It Works: The Botnet](#2-how-it-works-the-botnet)
 - [3. Attack Categories](#3-attack-categories)
 - [4. Motives](#4-motives)
@@ -13,7 +13,7 @@
 
 ---
 
-## 1. WHAT IS IT?
+## 1. What Is It?
 
 **Distributed Denial of Service (DDoS)** - overwhelming a target server, service, or network with traffic to disrupt normal access. Like a crowd deliberately blocking a shop doorway so real customers can't get in.
 

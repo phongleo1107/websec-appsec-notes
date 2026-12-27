@@ -1,16 +1,16 @@
-# SQL Injection: Listing Database Contents (non-Oracle)
+# SQL Injection: Listing Database Contents (Non-Oracle)
 
 ## Quick Links
 
 **Jump to a section on this page:**
 
-- [1. Find the injection point](#1-find-the-injection-point)
-- [2. Determine the number of columns](#2-determine-the-number-of-columns)
-- [3. List all tables](#3-list-all-tables)
-- [4. List the columns of the users table](#4-list-the-columns-of-the-users-table)
-- [5. Dump the credentials](#5-dump-the-credentials)
-- [6. Log in as administrator](#6-log-in-as-administrator)
-- [7. Key takeaways](#7-key-takeaways)
+- [1. Find the Injection Point](#1-find-the-injection-point)
+- [2. Determine the Number of Columns](#2-determine-the-number-of-columns)
+- [3. List All Tables](#3-list-all-tables)
+- [4. List the Columns of the Users Table](#4-list-the-columns-of-the-users-table)
+- [5. Dump the Credentials](#5-dump-the-credentials)
+- [6. Log In as Administrator](#6-log-in-as-administrator)
+- [7. Key Takeaways](#7-key-takeaways)
 
 **Related:** [SQL Injection](../README.md)
 
@@ -22,11 +22,11 @@ Walkthrough of the PortSwigger Web Security Academy lab _"SQL injection attack, 
 
 ---
 
-## 1. Find the injection point
+## 1. Find the Injection Point
 
 The product category filter passes input straight into the query. Appending `'` to `?category=Gifts` breaks the SQL and errors out - *confirming injection*.
 
-## 2. Determine the number of columns
+## 2. Determine the Number of Columns
 
 Add `UNION SELECT` with *increasing null values* until the page renders normally. Two columns work:
 
@@ -34,7 +34,7 @@ Add `UNION SELECT` with *increasing null values* until the page renders normally
 ?category=Gifts' UNION SELECT null,null--
 ```
 
-## 3. List all tables
+## 3. List All Tables
 
 Query `information_schema.tables` to *enumerate every table* in the database:
 
@@ -44,7 +44,7 @@ Query `information_schema.tables` to *enumerate every table* in the database:
 
 The output includes a randomized users table, e.g. `users_bgbxlr`.
 
-## 4. List the columns of the users table
+## 4. List the Columns of the Users Table
 
 ```sql
 ?category=Gifts' UNION SELECT column_name,null FROM information_schema.columns WHERE table_name='users_bgbxlr'--
@@ -52,7 +52,7 @@ The output includes a randomized users table, e.g. `users_bgbxlr`.
 
 Returns randomized column names, e.g. `username_mjjxpb` and `password_mvtazi`.
 
-## 5. Dump the credentials
+## 5. Dump the Credentials
 
 Select both columns from the users table:
 
@@ -62,13 +62,13 @@ Select both columns from the users table:
 
 The page lists each username with its cleartext password, including `administrator`.
 
-## 6. Log in as administrator
+## 6. Log In as Administrator
 
 Use the recovered credentials on the login page - the lab is marked solved.
 
 ---
 
-## 7. Key takeaways
+## 7. Key Takeaways
 
 - `information_schema.tables` / `information_schema.columns` are the standard discovery path on MySQL, PostgreSQL, and MSSQL (Oracle uses `all_tables` / `all_tab_columns` instead).
 - Column count and data types must match for a `UNION` injection to render.

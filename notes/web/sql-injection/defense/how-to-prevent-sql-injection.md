@@ -1,4 +1,4 @@
-# HOW TO PREVENT SQL INJECTION?
+# How to Prevent SQL Injection?
 
 ## Quick Links
 

@@ -9,6 +9,11 @@ Foundational cybersecurity concepts, data classification, threat categories, ris
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [Security Concepts](security-concepts.md)
+- [Risk Management, Frameworks & Operations](risk-and-controls.md)
+
 ---
 
 ## 1. Scope

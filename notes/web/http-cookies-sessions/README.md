@@ -9,6 +9,10 @@ Foundations of passing parameters, credentials, and session cookies in `GET` and
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [HTTP Cookies & Sessions](http-cookies-sessions.md)
+
 ---
 
 ## 1. Scope

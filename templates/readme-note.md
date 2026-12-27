@@ -9,6 +9,10 @@ One sentence describing what this folder covers.
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [Note title](note-file.md)
+
 ---
 
 ## 1. Scope

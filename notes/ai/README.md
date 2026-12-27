@@ -9,6 +9,11 @@ Security risks, attack vectors, and mitigations for LLM and AI-enabled applicati
 - [1. Scope](#1-scope)
 - [2. Labs & Projects](#2-labs--projects)
 
+**Notes:**
+
+- [Web LLM Attacks](web-llm-attacks/README.md)
+  - [Prompt Injection (LLM01:2025)](web-llm-attacks/prompt-injection.md)
+
 ---
 
 ## 1. Scope

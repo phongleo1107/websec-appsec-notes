@@ -1,27 +1,27 @@
-# SQL INJECTION
+# SQL Injection
 
 ## Quick Links
 
 **Jump to a section on this page:**
 
-- [1. WHAT IS IT?](#1-what-is-it)
-- [2. HOW TO DETECT IT?](#2-how-to-detect-it)
-- [3. SQL INJECTIONS IN DIFFERENT PARTS OF THE QUERY](#3-sql-injections-in-different-parts-of-the-query)
-- [4. EXAMPLES OF SQLi](#4-examples-of-sqli)
-- [5. SECOND ORDER INJECTION / STORED SQL INJECTION](#5-second-order-injection--stored-sql-injection)
-- [6. SQL INJECTION IN DIFFERENT CONTEXTS](#6-sql-injection-in-different-contexts)
-- [7. HOW TO PREVENT SQL INJECTION?](#7-how-to-prevent-sql-injection)
-- [8. EXAMINING THE DATABASE](#8-examining-the-database)
-  - [8.1. QUERYING THE DATABASE TYPE AND VERSION](#81-querying-the-database-type-and-version)
-  - [8.2. LISTING THE CONTENTS OF A DATABASE](#82-listing-the-contents-of-a-database)
-- [9. UNION ATTACKS](#9-union-attacks)
-- [10. BLIND SQL INJECTION](#10-blind-sql-injection)
+- [1. What Is It?](#1-what-is-it)
+- [2. How to Detect It?](#2-how-to-detect-it)
+- [3. SQL Injections in Different Parts of the Query](#3-sql-injections-in-different-parts-of-the-query)
+- [4. Examples of SQLi](#4-examples-of-sqli)
+- [5. Second Order Injection / Stored SQL Injection](#5-second-order-injection--stored-sql-injection)
+- [6. SQL Injection in Different Contexts](#6-sql-injection-in-different-contexts)
+- [7. How to Prevent SQL Injection?](#7-how-to-prevent-sql-injection)
+- [8. Examining the Database](#8-examining-the-database)
+  - [8.1. Querying the Database Type and Version](#81-querying-the-database-type-and-version)
+  - [8.2. Listing the Contents of a Database](#82-listing-the-contents-of-a-database)
+- [9. UNION Attacks](#9-union-attacks)
+- [10. Blind SQL Injection](#10-blind-sql-injection)
 
 **Related:** [Structured Query Language](fundamentals/structured-query-language.md), [Retrieving Hidden Data](techniques/retrieving-hidden-data.md), [Subverting Application Logic](techniques/subverting-application-logic.md), [UNION Attacks](techniques/union-attacks.md), [Listing Database Contents](techniques/listing-database-contents.md), [Blind SQL Injection](techniques/blind-sql-injection.md), [How to Prevent SQL Injection?](defense/how-to-prevent-sql-injection.md), [Cheatsheet SQLi](reference/cheatsheet-sqli.md)
 
 ---
 
-## 1. WHAT IS IT?
+## 1. What Is It?
 
 - Web Security Vulnerability
 - Allow malicious actors to intercept **queries** that an application makes to its database 
@@ -31,7 +31,7 @@
 	- Risk of the underlying server or other back-end infrastructure being compromised.
 	- DDoS Attacks being enabled.
 ---
-## 2. HOW TO DETECT IT?
+## 2. How to Detect It?
 
 - By using a *systematic set of tests* against every entry point.
 
@@ -45,7 +45,7 @@
 
 - Use tools like **Burp Scanner**.
 
-## 3. SQL INJECTIONS IN DIFFERENT PARTS OF THE QUERY
+## 3. SQL Injections in Different Parts of the Query
 
 Most SQL injection vulnerabilities occur within the **WHERE** clause of a **SELECT** query. Most experienced testers are familiar with this type of SQL injection.
 
@@ -56,7 +56,7 @@ However, SQL injection vulnerabilities can occur at *any location* within the qu
 - In **SELECT** statements, within the table or column name.
 - In **SELECT** statements, within the **ORDER BY** clause.
 
-## 4. EXAMPLES OF SQLi
+## 4. Examples of SQLi
 
 - [Retrieving Hidden Data](techniques/retrieving-hidden-data.md) - modify a SQL query to return additional results.
 	- **Example**: Making use of *comment indicator* `--` and *boolean values*
@@ -71,7 +71,7 @@ However, SQL injection vulnerabilities can occur at *any location* within the qu
 	- **Example**: Threat actors make use of *boolean logic*, *errors*, *time delay* and advanced *OAST techniques* to modify the current query.
 
 ---
-## 5. SECOND ORDER INJECTION / STORED SQL INJECTION
+## 5. Second Order Injection / Stored SQL Injection
 
 | First Order                                                         | Second Order                                                                   |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -99,7 +99,7 @@ Identify what *database tables* exist:
 SELECT * FROM information_schema.tables
 ```
 ---
-## 6. SQL INJECTION IN DIFFERENT CONTEXTS
+## 6. SQL Injection in Different Contexts
 
 Perform SQL injection attacks using any **controllable input** that is processed as a SQL query by the application.
 
@@ -128,19 +128,19 @@ Using XML code to fetch users from database:
 Using *Hackvertor* to encode the XML code to bypass the WAF (Web Application Firewall)
 
 ---
-## 7. HOW TO PREVENT SQL INJECTION?
+## 7. How to Prevent SQL Injection?
 
 [How to Prevent SQL Injection?](defense/how-to-prevent-sql-injection.md)
 
 ---
-## 8. EXAMINING THE DATABASE
+## 8. Examining the Database
 
 To exploit SQL injection vulnerabilities, it's often necessary to find *information about the database*. This includes:
 
 - The **type and version** of the database software.
 - The **tables and columns** that the database contains.
 
-### 8.1. QUERYING THE DATABASE TYPE AND VERSION
+### 8.1. Querying the Database Type and Version
 
 You can potentially identify both the database type and version by injecting provider-specific queries to see if one works:
 
@@ -155,7 +155,7 @@ Example of an `UNION` attack:
 ' UNION SELECT @@version--
 ```
 
-### 8.2. LISTING THE CONTENTS OF A DATABASE
+### 8.2. Listing the Contents of a Database
 
 Most database types (except Oracle) have a set of views called the **information schema**. This provides information about the database.
 
@@ -176,7 +176,7 @@ SELECT * FROM information_schema.columns WHERE table_name = 'Users'
 This output shows the columns in the specified table and the data type of each column.
 
 ---
-## 9. UNION ATTACKS
+## 9. UNION Attacks
 
 [UNION Attacks](techniques/union-attacks.md)
 
@@ -186,6 +186,6 @@ Non-Oracle:
 [Listing Database Contents](techniques/listing-database-contents.md)
 
 ---
-## 10. BLIND SQL INJECTION
+## 10. Blind SQL Injection
 
 [Blind SQL Injection](techniques/blind-sql-injection.md)

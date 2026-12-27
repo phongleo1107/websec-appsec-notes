@@ -1,32 +1,32 @@
-# SQL INJECTION - BLIND SQL INJECTION
+# SQL Injection - Blind SQL Injection
 
 ## Quick Links
 
 **Jump to a section on this page:**
 
-- [1. Exploiting blind SQL injection by triggering conditional responses](#1-exploiting-blind-sql-injection-by-triggering-conditional-responses)
-  - [1.1. Basic technique](#11-basic-technique)
-  - [1.2. Extracting data](#12-extracting-data)
-  - [1.3. EXAMPLE](#13-example)
-    - [1.3.1. Find the boolean signal](#131-find-the-boolean-signal)
-    - [1.3.2. Confirm database information](#132-confirm-database-information)
-    - [1.3.3. Find the password length](#133-find-the-password-length)
-    - [1.3.4. Extract the password character-by-character](#134-extract-the-password-character-by-character)
-  - [1.4. The entire attack](#14-the-entire-attack)
-- [2. Error-based SQL injection](#2-error-based-sql-injection)
+- [1. Exploiting Blind SQL Injection by Triggering Conditional Responses](#1-exploiting-blind-sql-injection-by-triggering-conditional-responses)
+  - [1.1. Basic Technique](#11-basic-technique)
+  - [1.2. Extracting Data](#12-extracting-data)
+  - [1.3. Example](#13-example)
+    - [1.3.1. Find the Boolean Signal](#131-find-the-boolean-signal)
+    - [1.3.2. Confirm Database Information](#132-confirm-database-information)
+    - [1.3.3. Find the Password Length](#133-find-the-password-length)
+    - [1.3.4. Extract the Password Character-by-Character](#134-extract-the-password-character-by-character)
+  - [1.4. The Entire Attack](#14-the-entire-attack)
+- [2. Error-Based SQL Injection](#2-error-based-sql-injection)
 - [3. Blind SQLi via Conditional Errors](#3-blind-sqli-via-conditional-errors)
-  - [3.1. Then extract information](#31-then-extract-information)
+  - [3.1. Then Extract Information](#31-then-extract-information)
 - [4. Verbose SQL Error Messages](#4-verbose-sql-error-messages)
-  - [4.1. Error messages can reveal the SQL query](#41-error-messages-can-reveal-the-sql-query)
-  - [4.2. Errors can sometimes reveal actual data](#42-errors-can-sometimes-reveal-actual-data)
-  - [4.3. The key idea](#43-the-key-idea)
+  - [4.1. Error Messages Can Reveal the SQL Query](#41-error-messages-can-reveal-the-sql-query)
+  - [4.2. Errors Can Sometimes Reveal Actual Data](#42-errors-can-sometimes-reveal-actual-data)
+  - [4.3. The Key Idea](#43-the-key-idea)
 - [5. Blind SQLi via Time Delays](#5-blind-sqli-via-time-delays)
-  - [5.1. The idea](#51-the-idea)
-  - [5.2. Extracting data](#52-extracting-data)
-- [6. Out-of-band (OAST) SQL injection](#6-out-of-band-oast-sql-injection)
-  - [6.1. Why OAST is powerful](#61-why-oast-is-powerful)
-  - [6.2. Big picture](#62-big-picture)
-- [7. HOW TO PREVENT BLIND SQL INJECTION ATTACKS?](#7-how-to-prevent-blind-sql-injection-attacks)
+  - [5.1. The Idea](#51-the-idea)
+  - [5.2. Extracting Data](#52-extracting-data)
+- [6. Out-of-Band (OAST) SQL Injection](#6-out-of-band-oast-sql-injection)
+  - [6.1. Why OAST Is Powerful](#61-why-oast-is-powerful)
+  - [6.2. Big Picture](#62-big-picture)
+- [7. How to Prevent Blind SQL Injection Attacks?](#7-how-to-prevent-blind-sql-injection-attacks)
 
 **Related:** [SQL Injection](../README.md)
 
@@ -34,7 +34,7 @@
 
 Blind SQL injection occurs when an application is vulnerable to SQL injection, but its **HTTP responses do not contain** the results of the **relevant SQL query** or the details of any database errors.
 
-## 1. Exploiting blind SQL injection by triggering conditional responses
+## 1. Exploiting Blind SQL Injection by Triggering Conditional Responses
 
 The application uses a `TrackingId` cookie in a SQL query:
     
@@ -48,7 +48,7 @@ Although query results aren't shown, the application reveals whether the query r
 This creates a **boolean oracle**: you can inject a condition and observe whether it is **true or false**.
     
 
-### 1.1. Basic technique
+### 1.1. Basic Technique
 
 ```text
 xyz' AND '1'='1
@@ -64,7 +64,7 @@ xyz' AND '1'='2
 
 Therefore, you can ask the database **yes/no questions** and infer information.
 
-### 1.2. Extracting data
+### 1.2. Extracting Data
 
 For example, to determine an Administrator's password:
 
@@ -90,11 +90,11 @@ Then move to character 2, 3, 4, etc., until the entire password is recovered.
 
 The important concept isn't the `"Welcome back"` message itself; it's the **difference in application behavior that acts as a signal from the database**.
 
-### 1.3. EXAMPLE
+### 1.3. Example
 
 **Goal:** Extract the administrator's password even though the application never directly shows database results.
 
-#### 1.3.1. Find the boolean signal
+#### 1.3.1. Find the Boolean Signal
 
 Modify the `TrackingId` cookie:
 ```text
@@ -108,7 +108,7 @@ xyz' AND '1'='2
 
 So the application's response becomes a **yes/no signal from the database**.
 
-#### 1.3.2. Confirm database information
+#### 1.3.2. Confirm Database Information
 
 Ask the database questions:
 - Does the *users table* exist?
@@ -121,7 +121,7 @@ TrackingId=xyz' AND (SELECT 'a' FROM users WHERE username='administrator')='a
 ```
 You do this by injecting SQL conditions and checking whether **"Welcome back"** appears.
 
-#### 1.3.3. Find the password length
+#### 1.3.3. Find the Password Length
 
 Ask: Is password length > 1? 
 Gradually increase the length until there's an answer.
@@ -132,7 +132,7 @@ TrackingId=xyz' AND (SELECT 'a' FROM users WHERE username='administrator' AND LE
 ```
 When the answer changes from **TRUE -> FALSE**, you've found the length.
 
-#### 1.3.4. Extract the password character-by-character
+#### 1.3.4. Extract the Password Character-by-Character
 
 Use:
 ```sql
@@ -154,7 +154,7 @@ TrackingId=xyz' AND (SELECT SUBSTRING(password,1,1) FROM users WHERE username='a
 ```
 ---
 
-### 1.4. The entire attack
+### 1.4. The Entire Attack
 
 ```text
 Inject SQL
@@ -170,7 +170,7 @@ Repeat many times
 Recover password
 ```
 ---
-## 2. Error-based SQL injection
+## 2. Error-Based SQL Injection
 
 Error-based SQL injection refers to cases where you're able to use **error messages** to either extract or infer sensitive data from the database, even in blind contexts. The possibilities depend on the configuration of the database and the types of errors you're able to trigger:
 
@@ -195,7 +195,7 @@ CASE WHEN (1=1) THEN 1/0 ELSE 'a' END
 
 If the application's HTTP response is different when an error occurs, you now have your **TRUE/FALSE signal**.
 
-### 3.1. Then extract information
+### 3.1. Then Extract Information
 
 You can ask questions like:
 
@@ -223,7 +223,7 @@ xyz' AND (SELECT CASE WHEN (Username = 'Administrator' AND SUBSTRING(Password, 1
 
 This technique exploits **detailed database error messages** that accidentally reveal information to the attacker.
 
-### 4.1. Error messages can reveal the SQL query
+### 4.1. Error Messages Can Reveal the SQL Query
 
 For example, entering a `'` might produce:
 ```sql
@@ -240,7 +240,7 @@ This tells the attacker:
     
 ---
 
-### 4.2. Errors can sometimes reveal actual data
+### 4.2. Errors Can Sometimes Reveal Actual Data
 
 Normally, blind SQLi means:
 
@@ -265,7 +265,7 @@ ERROR: invalid input syntax for type integer: "Example data"
 ```
 Now the supposedly hidden data is directly visible in the error.
 
-### 4.3. The key idea
+### 4.3. The Key Idea
 
 **Normal blind SQLi:**
 Ask question -> observe behavior -> infer answer
@@ -278,7 +278,7 @@ Cause error -> database includes data in error -> read data directly
 
 This is another way to get a **TRUE/FALSE signal** when the application doesn't show useful responses or errors.
 
-### 5.1. The idea
+### 5.1. The Idea
 
 Instead of:
 - TRUE -> "Welcome back"
@@ -306,7 +306,7 @@ So:
 Fast response  -> FALSE
 Slow response  -> TRUE
 ```
-### 5.2. Extracting data
+### 5.2. Extracting Data
 
 You can then ask questions such as:
 
@@ -328,7 +328,7 @@ Repeat this for different characters and positions to reconstruct the data.
 ```
 
 ---
-## 6. Out-of-band (OAST) SQL injection
+## 6. Out-of-Band (OAST) SQL Injection
 
 OAST is useful when the application *doesn't reveal anything* through its normal HTTP response.
 
@@ -346,7 +346,7 @@ Attacker detects the interaction
 
 DNS is commonly used because many networks allow DNS traffic.
 
-### 6.1. Why OAST is powerful
+### 6.1. Why OAST Is Powerful
 
 The attacker can potentially put extracted data **inside the DNS request**:
 
@@ -373,7 +373,7 @@ This triggers a DNS lookup, allowing you to view the captured password:
 ```text
 S3cure.cwcsgt05ikji0n1f2qlzn5118sek29.burpcollaborator.net
 ```
-### 6.2. Big picture
+### 6.2. Big Picture
 
 ```text
              Hidden database information
@@ -392,6 +392,6 @@ S3cure.cwcsgt05ikji0n1f2qlzn5118sek29.burpcollaborator.net
 **Core idea:** Blind SQL injection doesn't necessarily require seeing the database output. An attacker can exploit **observable side channels** - including external network interactions - to obtain information.
 
 ---
-## 7. HOW TO PREVENT BLIND SQL INJECTION ATTACKS?
+## 7. How to Prevent Blind SQL Injection Attacks?
 
 As with regular SQL injection, blind SQL injection attacks can be prevented through the careful use of **parameterized queries**, which ensure that user input cannot interfere with the structure of the intended SQL query.
