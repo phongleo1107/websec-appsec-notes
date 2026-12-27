@@ -1,13 +1,26 @@
 # SQL - Structured Query Language
 
-## WHAT IS IT?
+## Quick Links
+
+**Jump to a section on this page:**
+
+- [1. WHAT IS IT?](#1-what-is-it)
+- [2. WORKING OF SQL](#2-working-of-sql)
+- [3. Components of a SQL System](#3-components-of-a-sql-system)
+- [4. STATEMENTS](#4-statements)
+
+**Related:** [SQL Injection](../README.md)
+
+---
+
+## 1. WHAT IS IT?
 
 Structured Query Language (SQL) is the standard **language used to interact with relational databases**.
 
 - Allows users to store, retrieve, update and manage data efficiently through simple commands.
 - Known for its user-friendly syntax and powerful capabilities, SQL is widely used across industries.
 
-## WORKING OF SQL
+## 2. WORKING OF SQL
 
 ```mermaid
 flowchart LR
@@ -25,7 +38,7 @@ We interact with databases using **SQL queries**. DBMS tools like MySQL and SQL 
 - **Execution:** The database *runs* the query.
 - **Output:** The *result* or confirmation is sent back to the user.
 
-## Components of a SQL System
+## 3. Components of a SQL System
 
 Here are some key components of SQL system:
 
@@ -38,7 +51,7 @@ Here are some key components of SQL system:
 - **Security & Permissions:** Control who can view, change or manage database data.
 - **Joins:** Combine data from different tables based on relationships.
 
-## STATEMENTS
+## 4. STATEMENTS
 
 **Pieces of code** that *reads/mutates* the database.
 
@@ -51,7 +64,3 @@ LEFT JOIN Teams ON Players.team_id = Team.id;
 
 -- Connect datas by matching the primary keys on a table to the foreign keys on another one  
 ```
-
-## RELATED NOTES
-
-- [SQL Injection](../README.md) — How malicious actors manipulate SQL Servers by intercepting server-side queries.

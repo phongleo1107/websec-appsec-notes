@@ -1,8 +1,19 @@
 # CRUD API Semantics
 
+## Quick Links
+
+**Jump to a section on this page:**
+
+- [1. Method-to-Operation Mapping](#1-method-to-operation-mapping)
+- [2. Engineering & Security Considerations](#2-engineering--security-considerations)
+
+**Related:** [HTTP Methods and Status Codes](../../foundations/http-and-web-basics/methods-and-status-codes.md)
+
+---
+
 REST-style APIs map HTTP methods to database CRUD operations on a resource path (e.g., `/api/items/{id}`).
 
-## Method-to-Operation Mapping
+## 1. Method-to-Operation Mapping
 
 ```mermaid
 flowchart LR
@@ -26,14 +37,10 @@ flowchart LR
 | **Delete** | `DELETE` | `/api/items/{id}` | Remove the specified item |
 | **Discover methods** | `OPTIONS` | `/api/items` | Check allowed HTTP methods / CORS preflight |
 
-## Engineering & Security Considerations
+## 2. Engineering & Security Considerations
 
 - **Explicit access control:** Enforce authentication and object-level authorization on **every** CRUD endpoint (especially `PUT`, `PATCH`, and `DELETE`).
 - **Prevent mass assignment:** Allowlist writable fields on `POST`, `PUT`, and `PATCH` instead of binding raw JSON bodies to DB models.
 - **Clarify `PUT` upsert semantics:** Decide explicitly whether `PUT` on a nonexistent ID creates a record or returns `404`.
 - **Safe queries & pagination:** Avoid unbounded `GET /api/items` dumps and always parameterize search/filter parameters.
 - **Verify `Content-Type`:** Require `application/json` (or expected media type) and validate input against a strict schema.
-
-## Related Notes
-
-- [HTTP Methods and Status Codes](../../00-security-foundations/http-and-web-basics/methods-and-status-codes.md)

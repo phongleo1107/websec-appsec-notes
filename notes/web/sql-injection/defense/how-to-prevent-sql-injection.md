@@ -1,6 +1,12 @@
 # HOW TO PREVENT SQL INJECTION?
 
-[SQL Injection](../README.md)
+## Quick Links
+
+**Jump to a section on this page:**
+
+**Related:** [SQL Injection](../README.md)
+
+---
 
 Prevent most SQL injections by using **parameterized queries** instead of string concatenation within the query. These parameterized queries are also known as "prepared statements".
 

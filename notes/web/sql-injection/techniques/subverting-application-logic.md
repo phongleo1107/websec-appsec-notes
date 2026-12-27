@@ -1,6 +1,12 @@
 # SQL INJECTION - SUBVERTING APPLICATION LOGIC
 
-[SQL Injection](../README.md)
+## Quick Links
+
+**Jump to a section on this page:**
+
+**Related:** [SQL Injection](../README.md)
+
+---
 
 Imagine an application that lets users log in with a username and password. If a user submits the username `wiener` and the password `bluecheese`, the application checks the credentials by performing the following SQL query:
 

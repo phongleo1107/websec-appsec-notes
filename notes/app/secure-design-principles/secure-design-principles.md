@@ -1,8 +1,20 @@
 # Secure Design Principles
 
+## Quick Links
+
+**Jump to a section on this page:**
+
+- [1. OWASP Security Principles](#1-owasp-security-principles)
+- [2. Security Across the SDLC](#2-security-across-the-sdlc)
+- [3. Key Terminology](#3-key-terminology)
+
+**Related:** [Security Concepts](../../foundations/security-concepts/README.md), [Risk Management, Frameworks & Operations](../../foundations/security-concepts/risk-and-controls.md)
+
+---
+
 Core architectural principles and SDLC practices for building secure software (synthesized from OWASP guidance and Google Cybersecurity Certificate Domains 3 & 8).
 
-## OWASP Security Principles
+## 1. OWASP Security Principles
 
 | Principle | Meaning |
 | --- | --- |
@@ -17,7 +29,7 @@ Core architectural principles and SDLC practices for building secure software (s
 | **Don't Trust Services** | Verify data and responses from third-party APIs and internal dependencies. |
 | **Avoid Security by Obscurity** | Never rely on hidden URLs, headers, or secrecy as a primary defense. |
 
-## Security Across the SDLC
+## 2. Security Across the SDLC
 
 | Phase | Security Activity |
 | --- | --- |
@@ -25,12 +37,7 @@ Core architectural principles and SDLC practices for building secure software (s
 | **Development & Testing** | Secure coding, code review, SAST, unit/integration security tests |
 | **Deployment & Operations** | Hardened defaults, secrets management, logging, monitoring, periodic audits |
 
-## Key Terminology
+## 3. Key Terminology
 
 - **Attack surface:** All exposed entry points an attacker could interact with or exploit.
 - **Attack vector:** The path or mechanism used to reach and exploit a weakness.
-
-## Related Notes
-
-- [Security Concepts](../../00-security-foundations/security-concepts/README.md)
-- [Risk Management, Frameworks & Operations](../../00-security-foundations/security-concepts/risk-and-controls.md)

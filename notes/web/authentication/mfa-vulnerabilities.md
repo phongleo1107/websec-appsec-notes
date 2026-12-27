@@ -1,8 +1,23 @@
 # Multi-Factor Authentication Vulnerabilities
 
-**Parent:** [Authentication](README.md)
+## Quick Links
 
-## Overview
+**Jump to a section on this page:**
+
+- [1. Overview](#1-overview)
+- [2. Root Cause & Trust Boundary](#2-root-cause--trust-boundary)
+- [3. Vulnerable vs. Secure Code](#3-vulnerable-vs-secure-code)
+- [4. Detection](#4-detection)
+- [5. Exploitation](#5-exploitation)
+- [6. Impact](#6-impact)
+- [7. Prevention](#7-prevention)
+- [8. Verification & Regression Tests](#8-verification--regression-tests)
+
+**Related:** [Authentication](README.md)
+
+---
+
+## 1. Overview
 
 Multi-factor authentication (MFA) requires proving identity with **different** factor types (e.g., knowledge + possession). Even when enabled, MFA fails if the second factor is weak, relies on the same underlying factor, or is not strictly bound to the first-step authenticated session.
 
@@ -11,7 +26,7 @@ Common implementation pitfalls:
 - **Pseudo-MFA:** Password + email code both depend on the user's email/knowledge factor.
 - **Weak possession channel:** SMS OTP is vulnerable to interception and SIM swapping compared to app-based TOTP or hardware keys (WebAuthn).
 
-## Root Cause & Trust Boundary
+## 2. Root Cause & Trust Boundary
 
 ```mermaid
 flowchart LR
@@ -28,9 +43,9 @@ flowchart LR
 
 - **Missing server-side state gate:** Granting a usable authenticated session after step 1 (password) lets callers navigate directly to protected routes and skip step 2.
 - **Client-controlled identity binding:** Reading a cookie or request parameter (e.g., `account=victim`) to decide whose 2FA code to verify decouples step 2 from step 1.
-- **Weak OTP throttling:** Allowing unlimited guesses—or resetting the attempt counter by logging the user out—lets attackers brute-force short numeric codes (4–6 digits).
+- **Weak OTP throttling:** Allowing unlimited guesses - or resetting the attempt counter by logging the user out - lets attackers brute-force short numeric codes (4-6 digits).
 
-## Vulnerable vs. Secure Code
+## 3. Vulnerable vs. Secure Code
 
 **Vulnerable (trusts client-supplied `account` cookie and lacks per-challenge attempt limit):**
 
@@ -71,23 +86,23 @@ app.post('/login/2fa', mfaRateLimiter, async (req, res) => {
 });
 ```
 
-## Detection
+## 4. Detection
 
 - **Code review:** Trace authorization middleware to confirm protected endpoints check `mfaVerified === true` (not just `userId !== null`). Check that step-2 handlers read the target user solely from server-side session state.
 - **Automated testing:** Replay step-2 requests after modifying user/account cookies or hidden form fields. Test whether logging out and restarting step 1 resets OTP retry limits.
 
-## Exploitation
+## 5. Exploitation
 
 - **Step skipping:** Complete step 1 (password), then browse directly to an authenticated route before submitting the 2FA code.
 - **Cross-account 2FA bypass:** Log in as attacker (step 1), change client cookie `account=attacker` to `account=victim`, and brute-force or submit the victim's code.
 - **OTP brute forcing:** Automate guesses against short numeric codes when rate limiting is absent or resets on logout (e.g., via automated session-handling scripts such as Burp Intruder macros or Turbo Intruder).
 
-## Impact
+## 6. Impact
 
 - Full account takeover even when strong passwords and MFA are enabled.
 - Bypass of step-up authentication on high-risk actions (billing, admin settings, token export).
 
-## Prevention
+## 7. Prevention
 
 - Require independent factor types; prefer WebAuthn/passkeys and TOTP authenticator apps over SMS or email codes.
 - Maintain a distinct server-side `pendingMfa` session state with short expiration; only issue a full session after both steps pass.
@@ -95,15 +110,9 @@ app.post('/login/2fa', mfaRateLimiter, async (req, res) => {
 - Enforce per-user and per-IP rate limiting and single-use code invalidation across session restarts; invalidate previous OTPs once used.
 - Require `mfaVerified` in authorization middleware on every protected route (fail closed).
 
-## Verification & Regression Tests
+## 8. Verification & Regression Tests
 
 - Test accessing protected endpoints with only step-1 session state returns `401`/`403`.
 - Test tampering with `account`/user cookies or body parameters during step 2 cannot verify or issue a session for another user.
 - Test submitting > `MAX_MFA_ATTEMPTS` invalid codes locks/expires the challenge and is not bypassed by restarting login in a new session.
 - Test reusing a previously accepted TOTP/OTP code fails.
-
-## References
-
-- [PortSwigger Web Security Academy — Authentication](https://portswigger.net/web-security/authentication)
-- [Burp Suite Documentation — Session Handling Macros](https://portswigger.net/burp/documentation/desktop/settings/sessions#macros)
-- [PortSwigger BApp Store — Turbo Intruder](https://portswigger.net/bappstore/9abaa233088242e8be252cd4ff534988)

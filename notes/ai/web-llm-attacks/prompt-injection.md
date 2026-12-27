@@ -1,10 +1,26 @@
 # Prompt Injection (LLM01:2025)
 
-**Parent:** [Web LLM Attacks](README.md)  
+## Quick Links
+
+**Jump to a section on this page:**
+
+- [1. Overview](#1-overview)
+- [2. Root Cause & Trust Boundary](#2-root-cause--trust-boundary)
+- [3. Vulnerable vs. Secure Code](#3-vulnerable-vs-secure-code)
+- [4. Detection](#4-detection)
+- [5. Exploitation](#5-exploitation)
+- [6. Impact](#6-impact)
+- [7. Prevention](#7-prevention)
+- [8. Verification & Regression Tests](#8-verification--regression-tests)
+
+**Related:** [Web LLM Attacks](README.md)
+
+---
+
 **OWASP:** LLM01:2025  
 **Related CVE:** CVE-2024-5184
 
-## Overview
+## 1. Overview
 
 **Prompt injection** occurs when untrusted input alters an LLM's behavior or output in unintended ways. The input does not need to be human-readable; it only needs to be parsed by the model.
 
@@ -14,7 +30,7 @@
 
 Techniques like **RAG** and **fine-tuning** improve accuracy but **do not** eliminate prompt injection risk.
 
-## Root Cause & Trust Boundary
+## 2. Root Cause & Trust Boundary
 
 ```mermaid
 flowchart LR
@@ -29,7 +45,7 @@ LLMs mix **instructions** (system prompt) and **data** (user input, retrieved do
 
 **Engineering invariant:** Treat the LLM itself and all external/user inputs as **untrusted**. Enforce permissions, validation, and side effects in deterministic application code outside the model.
 
-## Vulnerable vs. Secure Code
+## 3. Vulnerable vs. Secure Code
 
 **Vulnerable (passes raw external content and lets the model directly trigger side effects):**
 
@@ -54,13 +70,13 @@ const parsed = SummarySchema.parse(result);
 // High-risk actions require explicit application-layer authz + user confirmation
 ```
 
-## Detection
+## 4. Detection
 
 - **Code review:** Look for unescaped concatenation of external data into prompts, overly broad tool permissions, and direct execution of model output (SQL, shell, email, HTML, URLs).
 - **Automated/adversarial testing:** Run prompt-injection test suites covering direct overrides, indirect poisoned docs, encoding/obfuscation (Base64, emojis, multi-language), payload splitting, and multimodal inputs.
 - **Monitoring:** Apply input/output semantic filters and track **RAG Triad** metrics (context relevance, groundedness, Q/A relevance) plus anomalous tool-call sequences.
 
-## Exploitation
+## 5. Exploitation
 
 | Scenario | Attack Type | Summary |
 | --- | --- | --- |
@@ -74,14 +90,14 @@ const parsed = SummarySchema.parse(result);
 | Prompt suffix | Adversarial suffix | Meaningless appended characters bypass safety filters |
 | Encoded input | Obfuscation | Multiple languages, Base64, or emojis evade keyword checks |
 
-## Impact
+## 6. Impact
 
 - Sensitive data disclosure (private user data, API secrets, infrastructure details, system prompts).
 - Unauthorized invocation of LLM-connected tools/functions.
 - Arbitrary command or code execution in downstream systems that trust model output.
 - Content manipulation, biased decisions, or unauthorized external actions (e.g., emails, transactions).
 
-## Prevention
+## 7. Prevention
 
 | # | Strategy | Key Engineering Actions |
 | --- | --- | --- |
@@ -93,17 +109,15 @@ const parsed = SummarySchema.parse(result);
 | 6 | **Segregate external content** | Mark and delimit untrusted content clearly so it cannot masquerade as instructions. |
 | 7 | **Adversarial testing** | Run continuous red-team/regression tests treating the model as an untrusted user. |
 
-There is no single foolproof fix for prompt injection because LLMs are stochastic—layer these defenses in depth.
+There is no single foolproof fix for prompt injection because LLMs are stochastic - layer these defenses in depth.
 
-## Verification & Regression Tests
+## 8. Verification & Regression Tests
 
 - Schema-validation tests confirming malformed or unexpected LLM outputs are rejected before reaching downstream code.
 - Authorization tests proving tool calls cannot access resources outside the current user's scope even when instructed by a prompt.
 - Approval-gate tests ensuring high-risk actions fail without explicit user confirmation tokens.
 - Regression suite replaying known direct, indirect, encoded, and multimodal injection fixtures against every prompt/model change.
 
-## References
-
 - [Introduction to AI Security - Jim Manico - NDC AI 2025](https://www.youtube.com/watch?v=RLOaFg7XAzM)
-- OWASP Top 10 for LLM Applications — LLM01:2025 (Prompt Injection)
+- OWASP Top 10 for LLM Applications - LLM01:2025 (Prompt Injection)
 - CVE-2024-5184 (referenced in email assistant scenario)

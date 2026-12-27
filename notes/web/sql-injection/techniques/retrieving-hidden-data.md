@@ -1,6 +1,12 @@
 # SQL Injection - Retrieving Hidden Data
 
-[SQL Injection](../README.md)
+## Quick Links
+
+**Jump to a section on this page:**
+
+**Related:** [SQL Injection](../README.md)
+
+---
 
 Imagine a shopping application that displays products in different categories. When the user clicks on the **Gifts** category, their browser requests the URL:
 

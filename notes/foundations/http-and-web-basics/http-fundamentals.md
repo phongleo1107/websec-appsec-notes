@@ -1,13 +1,23 @@
 # HTTP Fundamentals
 
-**Parent:** [HTTP & Web Basics](README.md)
+## Quick Links
+
+**Jump to a section on this page:**
+
+- [1. URL Anatomy](#1-url-anatomy)
+- [2. Basic HTTP Flow](#2-basic-http-flow)
+- [3. Inspecting HTTP with `curl`](#3-inspecting-http-with-curl)
+
+**Related:** [HTTP & Web Basics](README.md)
+
+---
 
 HTTP (HyperText Transfer Protocol) is the stateless application-layer protocol used to transfer resources between web clients and servers.
 
 - **HTTP default port:** `80`
 - **HTTPS default port:** `443`
 
-## URL Anatomy
+## 1. URL Anatomy
 
 `scheme://user@host:port/path?query=value#fragment`
 
@@ -23,7 +33,7 @@ HTTP (HyperText Transfer Protocol) is the stateless application-layer protocol u
 
 Mandatory URL fields: **Scheme** and **Host**.
 
-## Basic HTTP Flow
+## 2. Basic HTTP Flow
 
 ```mermaid
 sequenceDiagram
@@ -41,7 +51,7 @@ sequenceDiagram
 2. Client sends an HTTP request (e.g., `GET /`) to port `80` (or `443` over TLS).
 3. Server responds with a status line (e.g., `200 OK`), response headers, and body (e.g., HTML or JSON).
 
-## Inspecting HTTP with `curl`
+## 3. Inspecting HTTP with `curl`
 
 ```shell
 # Fetch response body

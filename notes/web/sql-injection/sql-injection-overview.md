@@ -1,34 +1,27 @@
 # SQL INJECTION
 
-[Structured Query Language](fundamentals/structured-query-language.md)
-
 ## Quick Links
 
 **Jump to a section on this page:**
-- [WHAT IS IT?](#what-is-it)
-- [HOW TO DETECT IT?](#how-to-detect-it)
-- [SQL INJECTIONS IN DIFFERENT PARTS OF THE QUERY](#sql-injections-in-different-parts-of-the-query)
-- [EXAMPLES OF SQLi](#examples-of-sqli)
-- [SECOND ORDER INJECTION / STORED SQL INJECTION](#second-order-injection--stored-sql-injection)
-- [SQL INJECTION IN DIFFERENT CONTEXTS](#sql-injection-in-different-contexts)
-- [HOW TO PREVENT SQL INJECTION?](#how-to-prevent-sql-injection)
-- [EXAMINING THE DATABASE](#examining-the-database)
-	- [QUERYING THE DATABASE TYPE AND VERSION](#querying-the-database-type-and-version)
-	- [LISTING THE CONTENTS OF A DATABASE](#listing-the-contents-of-a-database)
-- [UNION ATTACKS](#union-attacks)
-- [BLIND SQL INJECTION](#blind-sql-injection)
 
-**Fundamentals:** [Structured Query Language](fundamentals/structured-query-language.md)
+- [1. WHAT IS IT?](#1-what-is-it)
+- [2. HOW TO DETECT IT?](#2-how-to-detect-it)
+- [3. SQL INJECTIONS IN DIFFERENT PARTS OF THE QUERY](#3-sql-injections-in-different-parts-of-the-query)
+- [4. EXAMPLES OF SQLi](#4-examples-of-sqli)
+- [5. SECOND ORDER INJECTION / STORED SQL INJECTION](#5-second-order-injection--stored-sql-injection)
+- [6. SQL INJECTION IN DIFFERENT CONTEXTS](#6-sql-injection-in-different-contexts)
+- [7. HOW TO PREVENT SQL INJECTION?](#7-how-to-prevent-sql-injection)
+- [8. EXAMINING THE DATABASE](#8-examining-the-database)
+  - [8.1. QUERYING THE DATABASE TYPE AND VERSION](#81-querying-the-database-type-and-version)
+  - [8.2. LISTING THE CONTENTS OF A DATABASE](#82-listing-the-contents-of-a-database)
+- [9. UNION ATTACKS](#9-union-attacks)
+- [10. BLIND SQL INJECTION](#10-blind-sql-injection)
 
-**Attack techniques:** [Retrieving Hidden Data](techniques/retrieving-hidden-data.md) · [Subverting Application Logic](techniques/subverting-application-logic.md) · [UNION Attacks](techniques/union-attacks.md) · [Listing Database Contents](techniques/listing-database-contents.md) · [Blind SQL Injection](techniques/blind-sql-injection.md)
-
-**Defense:** [How to Prevent SQL Injection?](defense/how-to-prevent-sql-injection.md)
-
-**Reference:** [Cheatsheet SQLi](reference/cheatsheet-sqli.md)
+**Related:** [Structured Query Language](fundamentals/structured-query-language.md), [Retrieving Hidden Data](techniques/retrieving-hidden-data.md), [Subverting Application Logic](techniques/subverting-application-logic.md), [UNION Attacks](techniques/union-attacks.md), [Listing Database Contents](techniques/listing-database-contents.md), [Blind SQL Injection](techniques/blind-sql-injection.md), [How to Prevent SQL Injection?](defense/how-to-prevent-sql-injection.md), [Cheatsheet SQLi](reference/cheatsheet-sqli.md)
 
 ---
 
-## WHAT IS IT?
+## 1. WHAT IS IT?
 
 - Web Security Vulnerability
 - Allow malicious actors to intercept **queries** that an application makes to its database 
@@ -38,7 +31,7 @@
 	- Risk of the underlying server or other back-end infrastructure being compromised.
 	- DDoS Attacks being enabled.
 ---
-## HOW TO DETECT IT?
+## 2. HOW TO DETECT IT?
 
 - By using a *systematic set of tests* against every entry point.
 
@@ -46,13 +39,13 @@
 
 	- **Single quote character** `'`
 	- **SQL-specific syntax** to the *original value* of the entry point & on *different values*
-	- **Boolean conditions** — `OR 1=1`, `OR 1=2`
-	- **Time-delayal payloads** — trigger *time delays* when executed within a SQL query
-	- **OAST payloads** — trigger an *out-of-band network interaction* when executed within a SQL query
+	- **Boolean conditions** - `OR 1=1`, `OR 1=2`
+	- **Time-delayal payloads** - trigger *time delays* when executed within a SQL query
+	- **OAST payloads** - trigger an *out-of-band network interaction* when executed within a SQL query
 
 - Use tools like **Burp Scanner**.
 
-## SQL INJECTIONS IN DIFFERENT PARTS OF THE QUERY
+## 3. SQL INJECTIONS IN DIFFERENT PARTS OF THE QUERY
 
 Most SQL injection vulnerabilities occur within the **WHERE** clause of a **SELECT** query. Most experienced testers are familiar with this type of SQL injection.
 
@@ -63,22 +56,22 @@ However, SQL injection vulnerabilities can occur at *any location* within the qu
 - In **SELECT** statements, within the table or column name.
 - In **SELECT** statements, within the **ORDER BY** clause.
 
-## EXAMPLES OF SQLi
+## 4. EXAMPLES OF SQLi
 
-- [Retrieving Hidden Data](techniques/retrieving-hidden-data.md) — modify a SQL query to return additional results.
+- [Retrieving Hidden Data](techniques/retrieving-hidden-data.md) - modify a SQL query to return additional results.
 	- **Example**: Making use of *comment indicator* `--` and *boolean values*
 
-- [Subverting Application Logic](techniques/subverting-application-logic.md) — change a query to interfere with the application's logic.
+- [Subverting Application Logic](techniques/subverting-application-logic.md) - change a query to interfere with the application's logic.
 	- **Example**: Submitting 'Administrator' with a blank password using *comment indicator*
 
-- [UNION Attacks](techniques/union-attacks.md) — retrieve data from different database tables.
+- [UNION Attacks](techniques/union-attacks.md) - retrieve data from different database tables.
 	- **Example**: Using the `UNION` keyword to execute an additional `SELECT` query => retrieve confidential data
 
-- [Blind SQL Injection](techniques/blind-sql-injection.md) — results of a query you control are not returned in the application's responses.
+- [Blind SQL Injection](techniques/blind-sql-injection.md) - results of a query you control are not returned in the application's responses.
 	- **Example**: Threat actors make use of *boolean logic*, *errors*, *time delay* and advanced *OAST techniques* to modify the current query.
 
 ---
-## SECOND ORDER INJECTION / STORED SQL INJECTION
+## 5. SECOND ORDER INJECTION / STORED SQL INJECTION
 
 | First Order                                                         | Second Order                                                                   |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -106,7 +99,7 @@ Identify what *database tables* exist:
 SELECT * FROM information_schema.tables
 ```
 ---
-## SQL INJECTION IN DIFFERENT CONTEXTS
+## 6. SQL INJECTION IN DIFFERENT CONTEXTS
 
 Perform SQL injection attacks using any **controllable input** that is processed as a SQL query by the application.
 
@@ -135,19 +128,19 @@ Using XML code to fetch users from database:
 Using *Hackvertor* to encode the XML code to bypass the WAF (Web Application Firewall)
 
 ---
-## HOW TO PREVENT SQL INJECTION?
+## 7. HOW TO PREVENT SQL INJECTION?
 
 [How to Prevent SQL Injection?](defense/how-to-prevent-sql-injection.md)
 
 ---
-## EXAMINING THE DATABASE
+## 8. EXAMINING THE DATABASE
 
 To exploit SQL injection vulnerabilities, it's often necessary to find *information about the database*. This includes:
 
 - The **type and version** of the database software.
 - The **tables and columns** that the database contains.
 
-### QUERYING THE DATABASE TYPE AND VERSION
+### 8.1. QUERYING THE DATABASE TYPE AND VERSION
 
 You can potentially identify both the database type and version by injecting provider-specific queries to see if one works:
 
@@ -162,7 +155,7 @@ Example of an `UNION` attack:
 ' UNION SELECT @@version--
 ```
 
-### LISTING THE CONTENTS OF A DATABASE
+### 8.2. LISTING THE CONTENTS OF A DATABASE
 
 Most database types (except Oracle) have a set of views called the **information schema**. This provides information about the database.
 
@@ -183,7 +176,7 @@ SELECT * FROM information_schema.columns WHERE table_name = 'Users'
 This output shows the columns in the specified table and the data type of each column.
 
 ---
-## UNION ATTACKS
+## 9. UNION ATTACKS
 
 [UNION Attacks](techniques/union-attacks.md)
 
@@ -193,11 +186,6 @@ Non-Oracle:
 [Listing Database Contents](techniques/listing-database-contents.md)
 
 ---
-## BLIND SQL INJECTION
+## 10. BLIND SQL INJECTION
 
 [Blind SQL Injection](techniques/blind-sql-injection.md)
-
----
-## References
-
-- [PortSwigger Web Security Academy — SQL Injection](https://portswigger.net/web-security/sql-injection)

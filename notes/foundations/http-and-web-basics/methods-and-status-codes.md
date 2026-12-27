@@ -1,8 +1,18 @@
 # HTTP Methods and Status Codes
 
-**Parent:** [HTTP & Web Basics](README.md)
+## Quick Links
 
-## Common Request Methods
+**Jump to a section on this page:**
+
+- [1. Common Request Methods](#1-common-request-methods)
+- [2. Status Code Classes](#2-status-code-classes)
+- [3. Frequently Seen Codes](#3-frequently-seen-codes)
+
+**Related:** [HTTP & Web Basics](README.md)
+
+---
+
+## 1. Common Request Methods
 
 | Method | Description | Security Note |
 | --- | --- | --- |
@@ -14,7 +24,7 @@
 | `DELETE` | Deletes the specified resource. | Require strict authorization and CSRF/confirmation safeguards. |
 | `OPTIONS` | Returns supported HTTP methods / CORS preflight info. | Configure explicitly; avoid exposing unintended write verbs. |
 
-## Status Code Classes
+## 2. Status Code Classes
 
 | Class | Meaning |
 | --- | --- |
@@ -24,7 +34,7 @@
 | `4xx` | Client error (malformed request, unauthenticated, forbidden, not found). |
 | `5xx` | Server error (failed to process a valid request). |
 
-## Frequently Seen Codes
+## 3. Frequently Seen Codes
 
 | Code | Description |
 | --- | --- |

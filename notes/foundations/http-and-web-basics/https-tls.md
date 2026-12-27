@@ -1,10 +1,19 @@
 # HTTPS & TLS
 
-**Parent:** [HTTP & Web Basics](README.md)
+## Quick Links
+
+**Jump to a section on this page:**
+
+- [1. Handshake Overview](#1-handshake-overview)
+- [2. Certificate Validation](#2-certificate-validation)
+
+**Related:** [HTTP & Web Basics](README.md)
+
+---
 
 HTTPS wraps HTTP inside TLS (Transport Layer Security) to provide confidentiality, integrity, and server authentication in transit.
 
-## Handshake Overview
+## 1. Handshake Overview
 
 ```mermaid
 sequenceDiagram
@@ -29,7 +38,7 @@ sequenceDiagram
 4. Client verifies the certificate chain against trusted Certificate Authorities (CAs) and completes key exchange.
 5. Both sides confirm the encrypted channel; HTTP traffic flows inside TLS.
 
-## Certificate Validation
+## 2. Certificate Validation
 
 When a server presents an invalid, expired, or self-signed certificate, clients reject the connection by default (e.g., `curl` error `60: SSL certificate problem`).
 
@@ -37,7 +46,7 @@ When a server presents an invalid, expired, or self-signed certificate, clients 
 # Fails safely on invalid cert chain
 curl https://example.com
 
-# Disables certificate verification — NEVER use in production code
+# Disables certificate verification - NEVER use in production code
 curl -k https://example.com
 ```
 
